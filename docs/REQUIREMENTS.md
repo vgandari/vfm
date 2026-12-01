@@ -265,3 +265,9 @@ Tests for these are in `tests/slides-tutorial.test.ts`. The example decks are in
 | REQ-332 | A table in a document shall have room for the outside half of its collapsed border, so that it does not scroll. | T |
 | REQ-333 | In a document, a figure's picture and a listing shall be shorter than the window, and a figure and a listing shall be scrolled to with a margin above, so that following a cross-reference shows the figure with its caption without script. | T, D |
 | REQ-334 | Every file that a shipped source file imports by a relative path shall be in the `files` list of `package.json`, so that a project that installs vfm from GitHub can build it. | T |
+
+## New in `fenced-div-margins`
+
+| ID | Requirement | Method |
+| --- | --- | --- |
+| REQ-362 | In documents and on slides, vfm shall place the left edge and the right edge of every fenced div 2.5ch inside the corresponding edges of the surrounding text, whatever the kind of the fenced div and the length of its content. | T, D |

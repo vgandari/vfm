@@ -58,6 +58,7 @@ registry.
   left as-is (client) or shown red (static render).
 - **Fenced divs** `:::theorem Name {#thm:x}` … `:::` (aliases `thm`, `lem`, `cor`, `prp`, `cnj`,
   `def`, `exm`, `exr`, `hyp`). Not nestable.
+  Every fenced div, short or long, sits 2.5ch inside both edges of the surrounding text.
 - **Citations** `@cite(key)` / `@cite(a, b)`; entries come from a `BibResolver`. Styles are set
   by `CitationConfig`.
 - **Alerts** `> [!NOTE]` and friends; **highlight** `==text==`; **underline** `~text~` (a single tilde, rendered
