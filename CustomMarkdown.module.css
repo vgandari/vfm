@@ -48,7 +48,7 @@
 
   font-family: var(--font-body);
 
-  /* Shared indent for floated elements (figures, listings, theorem envs) */
+  /* Shared inset from the body text: figures and listings at most this wide, fenced divs exactly at it */
   --float-margin: 2.5ch;
 
   /* Width reserved for equation numbers — keeps KaTeX centered */
@@ -591,8 +591,10 @@
 .markdownBody :global(.alert-caution)   { --alert-color: #efbf04; }
 
 /* ─── Theorem environments ───────────────────────────────────────────────── */
+/* Every fenced div is as wide as the body less one --float-margin on each side, whatever it holds. */
 .markdownBody :global(.theorem-env) {
   margin: 24px var(--float-margin);
+  min-width: 0;
   padding: 0;
   /* remove padding */
   border-radius: 0;
@@ -989,13 +991,12 @@
 
 
 /* ─── Floats are centered ─────────────────────────────────────────────────────
-   Figures, listings, theorem environments and algorithms are boxes that shrink to their content (up
+   Figures, listings and algorithms are boxes that shrink to their content (up
    to the line width) and sit in the middle; scores and diagrams are as wide as the line and center
    what they draw. Placed last so these margins win over the per-element ones above. */
 .markdownBody :global(.labeled-figure),
 .markdownBody :global(.code-listing),
-.markdownBody :global(.algorithm-block),
-.markdownBody :global(.theorem-env) {
+.markdownBody :global(.algorithm-block) {
   width: fit-content;
   min-width: 0;
   max-width: calc(100% - 2 * var(--float-margin));
