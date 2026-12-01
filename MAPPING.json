@@ -189,6 +189,9 @@
       "REQ-331",
       "REQ-332"
     ],
+    "UC-65": [
+      "REQ-362"
+    ],
     "UC-58": [
       "REQ-334"
     ]
@@ -2892,6 +2895,42 @@
       ],
       "kind": "automated"
     },
+    "tests/fenced-div-margins.test.ts::every kind of fenced div has the same left and right margin, whatever its content": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-65"
+      ],
+      "kind": "automated"
+    },
+    "tests/fenced-div-margins.test.ts::the inset is 2.5ch": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-65"
+      ],
+      "kind": "automated"
+    },
+    "tests/fenced-div-margins.test.ts::the slide stylesheet does not change the margins or the width of a fenced div": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-65"
+      ],
+      "kind": "automated"
+    },
+    "tests/fenced-div-margins.test.ts::the renderer gives every fenced div the classes the stylesheet rules name": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-65"
+      ],
+      "kind": "automated"
+    },
     "al/MT-14": {
       "requirements": [
         "REQ-143"
@@ -2996,6 +3035,16 @@
       ],
       "use_cases": [
         "UC-49"
+      ],
+      "kind": "manual",
+      "status": "not run"
+    },
+    "al/MT-30": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-65"
       ],
       "kind": "manual",
       "status": "not run"
