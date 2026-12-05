@@ -192,6 +192,11 @@
     "UC-65": [
       "REQ-362"
     ],
+    "UC-67": [
+      "REQ-362",
+      "REQ-370",
+      "REQ-371"
+    ],
     "UC-66": [
       "REQ-367",
       "REQ-368",
@@ -2936,6 +2941,62 @@
       ],
       "kind": "automated"
     },
+    "tests/block-insets.test.ts::every block except a table has a left and right margin of 2.5ch and a width that follows its container": {
+      "requirements": [
+        "REQ-362",
+        "REQ-370"
+      ],
+      "use_cases": [
+        "UC-67"
+      ],
+      "kind": "automated"
+    },
+    "tests/block-insets.test.ts::a table is never wider than its container less 2.5ch on each side": {
+      "requirements": [
+        "REQ-362",
+        "REQ-370"
+      ],
+      "use_cases": [
+        "UC-67"
+      ],
+      "kind": "automated"
+    },
+    "tests/block-insets.test.ts::the inset is 2.5ch, and it is the one value used": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-67"
+      ],
+      "kind": "automated"
+    },
+    "tests/block-insets.test.ts::the column for equation numbers is inside the inset, on both sides, so the equation is centered with or without a number": {
+      "requirements": [
+        "REQ-371"
+      ],
+      "use_cases": [
+        "UC-67"
+      ],
+      "kind": "automated"
+    },
+    "tests/block-insets.test.ts::an equation without a number still has the number columns, and one with a number has the same": {
+      "requirements": [
+        "REQ-371"
+      ],
+      "use_cases": [
+        "UC-67"
+      ],
+      "kind": "automated"
+    },
+    "tests/block-insets.test.ts::the slide stylesheet does not change the side margins or width of a block": {
+      "requirements": [
+        "REQ-362"
+      ],
+      "use_cases": [
+        "UC-67"
+      ],
+      "kind": "automated"
+    },
     "tests/equation-numbers.test.ts::numberCaptions all: every labelled line of display math is numbered, and none is empty": {
       "requirements": [
         "REQ-367",
@@ -3133,6 +3194,18 @@
       ],
       "use_cases": [
         "UC-65"
+      ],
+      "kind": "manual",
+      "status": "not run"
+    },
+    "al/MT-31": {
+      "requirements": [
+        "REQ-362",
+        "REQ-370",
+        "REQ-371"
+      ],
+      "use_cases": [
+        "UC-67"
       ],
       "kind": "manual",
       "status": "not run"
