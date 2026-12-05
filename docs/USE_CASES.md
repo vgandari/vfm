@@ -88,3 +88,4 @@ the two repositories, and each repository maps its own to its own requirements.
 | ID | Use case | Origin |
 | --- | --- | --- |
 | UC-66 | The author labels equations and sees every one numbered, or only those that the text refers to, as chosen, and a reference written inside a theorem works like any other; no equation shows an empty pair of parentheses. | bug report |
+| UC-67 | The author reads fenced divs, alerts, tables, listings, algorithms, scores and equations a small distance inside the body text on both sides, and anything nested inside one of them a further small distance in, so that the page has one clear margin rule. | bug report |

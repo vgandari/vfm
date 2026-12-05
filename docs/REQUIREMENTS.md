@@ -270,7 +270,10 @@ Tests for these are in `tests/slides-tutorial.test.ts`. The example decks are in
 
 | ID | Requirement | Method |
 | --- | --- | --- |
-| REQ-362 | In documents and on slides, vfm shall place the left edge and the right edge of every fenced div 2.5ch inside the corresponding edges of the surrounding text, whatever the kind of the fenced div and the length of its content. | T, D |
+| REQ-362 | In documents and on slides, vfm shall place the left edge and the right edge of every fenced div, alert, table, code listing, algorithm, score and display equation 2.5ch inside the corresponding edges of the container it stands in, whatever its kind and the length of its content. | T, D |
+
+| REQ-370 | When a table, code listing, algorithm, score, display equation or alert stands inside a fenced div, an alert or a list item, vfm shall place its edges 2.5ch inside the edges of that container, so that each level of nesting adds 2.5ch on each side. | T, D |
+| REQ-371 | vfm shall reserve the column for equation numbers inside the 2.5ch inset of a display equation, and shall reserve it whether or not the equation shows a number, so that the equation is centered in the same place with and without a number and no extra inset is added for the number. | T, D |
 
 ## New in `equation-numbers`
 

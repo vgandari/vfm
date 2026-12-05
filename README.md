@@ -60,7 +60,9 @@ registry.
   `def`, `exm`, `exr`, `hyp`). Not nestable.
 - **Equation numbers.** With `numberCaptions: "all"` every labelled line of display math gets a number; with `"referenced"` only a line
   that a `[@eq:…]` points to does (a reference inside a fenced div counts), and the others show no number at all.
-  Every fenced div, short or long, sits 2.5ch inside both edges of the surrounding text.
+  Fenced divs, alerts, tables, listings, algorithms, scores and display equations, short or long, sit 2.5ch inside both
+  edges of the container they stand in; one nested inside another is a further 2.5ch in. An equation's number column is
+  inside that inset and is kept when the equation has no number.
 - **Citations** `@cite(key)` / `@cite(a, b)`; entries come from a `BibResolver`. Styles are set
   by `CitationConfig`.
 - **Alerts** `> [!NOTE]` and friends; **highlight** `==text==`; **underline** `~text~` (a single tilde, rendered
