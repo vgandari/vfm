@@ -192,6 +192,11 @@
     "UC-65": [
       "REQ-362"
     ],
+    "UC-66": [
+      "REQ-367",
+      "REQ-368",
+      "REQ-369"
+    ],
     "UC-58": [
       "REQ-334"
     ]
@@ -2928,6 +2933,89 @@
       ],
       "use_cases": [
         "UC-65"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::numberCaptions all: every labelled line of display math is numbered, and none is empty": {
+      "requirements": [
+        "REQ-367",
+        "REQ-019"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::numberCaptions referenced: an equation that nothing refers to has no number, and no parentheses": {
+      "requirements": [
+        "REQ-367"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::numberCaptions referenced: a reference inside a fenced div counts, and resolves": {
+      "requirements": [
+        "REQ-368"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::numberCaptions referenced: a reference in a table caption, a footnote and a heading's text counts as before": {
+      "requirements": [
+        "REQ-368"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::numberCaptions referenced: an equation inside a fenced div that nothing refers to is numbered when it is referenced": {
+      "requirements": [
+        "REQ-369"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::numberCaptions referenced: a figure, a table and a listing inside a fenced div follow the same rule": {
+      "requirements": [
+        "REQ-369"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::a block label is an anchor only, and shows neither a number nor parentheses in either mode": {
+      "requirements": [
+        "REQ-367"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::several labelled lines in one block: only the referenced ones are numbered, and no column is empty parentheses": {
+      "requirements": [
+        "REQ-367"
+      ],
+      "use_cases": [
+        "UC-66"
+      ],
+      "kind": "automated"
+    },
+    "tests/equation-numbers.test.ts::no document in this suite shows an empty pair of parentheses beside an equation, under either value of numberCaptions": {
+      "requirements": [
+        "REQ-367",
+        "REQ-368"
+      ],
+      "use_cases": [
+        "UC-66"
       ],
       "kind": "automated"
     },
