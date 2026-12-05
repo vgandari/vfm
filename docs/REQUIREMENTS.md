@@ -271,3 +271,11 @@ Tests for these are in `tests/slides-tutorial.test.ts`. The example decks are in
 | ID | Requirement | Method |
 | --- | --- | --- |
 | REQ-362 | In documents and on slides, vfm shall place the left edge and the right edge of every fenced div 2.5ch inside the corresponding edges of the surrounding text, whatever the kind of the fenced div and the length of its content. | T, D |
+
+## New in `equation-numbers`
+
+| ID | Requirement | Method |
+| --- | --- | --- |
+| REQ-367 | vfm shall show a number beside a labelled line of display math exactly when it numbers that line, which is every labelled line when `numberCaptions` is `all` and only a line that a cross-reference points to when it is `referenced`, and shall show nothing beside any other line, not even an empty pair of parentheses. | T |
+| REQ-368 | When `numberCaptions` is `referenced`, vfm shall count a cross-reference wherever it stands in the document, including inside a fenced div, when it decides which items are numbered. | T |
+| REQ-369 | vfm shall number a labelled equation, figure, table or listing inside a fenced div by the same rule as one outside it, whether or not the fenced div itself is numbered. | T |

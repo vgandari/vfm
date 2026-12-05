@@ -82,3 +82,9 @@ the two repositories, and each repository maps its own to its own requirements.
 | ID | Use case | Origin |
 | --- | --- | --- |
 | UC-65 | The author reads theorems, lemmas, definitions and the other fenced divs at one indent, slightly inside the body text, so that no environment looks nested in another. | bug report |
+
+## New in `equation-numbers`
+
+| ID | Use case | Origin |
+| --- | --- | --- |
+| UC-66 | The author labels equations and sees every one numbered, or only those that the text refers to, as chosen, and a reference written inside a theorem works like any other; no equation shows an empty pair of parentheses. | bug report |

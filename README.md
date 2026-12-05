@@ -58,6 +58,8 @@ registry.
   left as-is (client) or shown red (static render).
 - **Fenced divs** `:::theorem Name {#thm:x}` … `:::` (aliases `thm`, `lem`, `cor`, `prp`, `cnj`,
   `def`, `exm`, `exr`, `hyp`). Not nestable.
+- **Equation numbers.** With `numberCaptions: "all"` every labelled line of display math gets a number; with `"referenced"` only a line
+  that a `[@eq:…]` points to does (a reference inside a fenced div counts), and the others show no number at all.
   Every fenced div, short or long, sits 2.5ch inside both edges of the surrounding text.
 - **Citations** `@cite(key)` / `@cite(a, b)`; entries come from a `BibResolver`. Styles are set
   by `CitationConfig`.
