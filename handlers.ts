@@ -346,11 +346,11 @@ export const mathHandler: Handler = (_state, node: any) => {
         el("div", { className: ["equation-block"] }, [
           { type: "raw", value: lineKatex } as any,
         ]),
-        // Number column — empty span if this line has no label
-        ll
+        // Number column — empty unless this line is numbered
+        ll && lineDisplayNumbers[ll.label]
           ? el("span", { className: ["equation-number"] }, [
               el("span", { id: ll.label, className: ["equation-anchor"] }, []),
-              text(`(${lineDisplayNumbers[ll.label] ?? ""})`),
+              text(`(${lineDisplayNumbers[ll.label]})`),
             ])
           : el("span", { className: ["equation-number-spacer"] }, []),
       ];

@@ -86,7 +86,7 @@ test("numberCaptions referenced: a reference in a table caption, a footnote and 
 
 // Verifies REQ-369 (UC-66)
 test("numberCaptions referenced: an equation inside a fenced div that nothing refers to is numbered when it is referenced", () => {
-  const md = ":::lemma Unreferenced {#lem:u}\nText.\n$$\ny {#eq:u}\n$$\n:::\n\nSee [@eq:u].\n";
+  const md = "# T\n\n:::lemma Unreferenced {#lem:u}\nText.\n$$\ny {#eq:u}\n$$\n:::\n\nSee [@eq:u].\n";
   const html = render(md, "referenced");
   assert.deepEqual(numbers(html), ["(1.1a)"]);
   assert.deepEqual(links(html), ["Equation 1.1a"]);
@@ -96,6 +96,8 @@ test("numberCaptions referenced: an equation inside a fenced div that nothing re
 // Verifies REQ-369 (UC-66)
 test("numberCaptions referenced: a figure, a table and a listing inside a fenced div follow the same rule", () => {
   const md = [
+    "# T",
+    "",
     ":::example Things {#exm:e}",
     "![Figure caption](a.png) {#fig:a}",
     "",

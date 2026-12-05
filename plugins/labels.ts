@@ -259,7 +259,7 @@ function processTables(nodes: any[], source: string): void {
   while (i < nodes.length) {
     const node = nodes[i];
 
-    if (node.type === "blockquote") {
+    if (node.type === "blockquote" || node.type === "fencedDiv") {
       processTables(node.children, source);
       i++;
       continue;

@@ -4,6 +4,7 @@
  */
 
 import type { Root, RootContent, Heading, Image, Table, Code } from "mdast";
+import { visit } from "unist-util-visit";
 import type { FencedDivNode, EnvType } from "./plugins/fenced-divs";
 import type { EquationLabelData } from "./plugins/equation-labels";
 import type { AlgorithmBlockNode } from "./plugins/algorithm-blocks";
@@ -75,6 +76,15 @@ export function collectXrefLabels(source: string): Set<string> {
   while ((m = XREF_SCAN_RE.exec(source)) !== null) {
     labels.add(m[1].toLowerCase());
   }
+  return labels;
+}
+
+/** Cross-reference labels written in the text of the tree, which reaches inside fenced divs that the source text hides. */
+export function collectTreeXrefLabels(tree: Root): Set<string> {
+  const labels = new Set<string>();
+  visit(tree, "text", (node: any) => {
+    for (const m of String(node.value).matchAll(XREF_SCAN_RE)) labels.add(m[1].toLowerCase());
+  });
   return labels;
 }
 
@@ -171,8 +181,8 @@ export function buildRegistry(
   const { numberingDepth, suppressUnreferencedLabels = false } = options;
   const registry = new NormalizedRegistry();
 
-  const xrefLabels: Set<string> = suppressUnreferencedLabels && source
-    ? collectXrefLabels(source)
+  const xrefLabels: Set<string> = suppressUnreferencedLabels
+    ? new Set([...(source ? collectXrefLabels(source) : []), ...collectTreeXrefLabels(tree)])
     : new Set();
 
   function isVisible(label: string | null | undefined, caption: string | null | undefined): boolean {
@@ -307,34 +317,34 @@ export function buildRegistry(
     const hasBlockLabel = !!data.blockLabel;
     const hasLineLabels = data.lineLabels && data.lineLabels.length > 0;
     if (!hasBlockLabel && !hasLineLabels) return;
-    if (options.visibleLabels) {
-      const shown = (l: string) => options.visibleLabels!.has(l.toLowerCase());
-      const referenced = (data.blockLabel && shown(data.blockLabel)) || (data.lineLabels ?? []).some((l) => shown(l.label));
-      if (!referenced) {
-        clearNumber(data);
-        delete (data as any).lineDisplayNumbers;
-        return;
-      }
+    // With `numberCaptions: referenced` a label is shown only when a cross-reference points to it, each line by itself.
+    const shown = (l: string) => !options.visibleLabels || options.visibleLabels.has(l.toLowerCase());
+    const blockShown = hasBlockLabel && !!data.blockLabel && shown(data.blockLabel);
+    const lines = (data.lineLabels ?? []).filter((ll) => shown(ll.label));
+    if (!blockShown && lines.length === 0) {
+      clearNumber(data);
+      delete (data as any).lineDisplayNumbers;
+      return;
     }
     itemCounters.eq += 1;
     const prefix = buildSectionPrefix(sectionCounters, effectiveDepth);
     const baseNumber = `${prefix}${itemCounters.eq}`;
-    if (hasBlockLabel && data.blockLabel) {
+    if (blockShown && data.blockLabel) {
       const displayText = `Equation ${baseNumber}`;
       registry.set(data.blockLabel, { displayText, printedName: "Equation", id: data.blockLabel });
       data.displayNumber = baseNumber;
       data.displayText = displayText;
     }
-    if (hasLineLabels && data.lineLabels) {
+    if (lines.length > 0) {
       data.lineDisplayNumbers = {};
-      data.lineLabels.forEach((ll, letterIndex) => {
+      lines.forEach((ll, letterIndex) => {
         const letters = indexToLetters(letterIndex);
         const subNumber = `${baseNumber}${letters}`;
         const displayText = `Equation ${subNumber}`;
         registry.set(ll.label, { displayText, printedName: "Equation", id: ll.label });
         data.lineDisplayNumbers![ll.label] = subNumber;
       });
-      if (!hasBlockLabel) data.displayNumber = baseNumber;
+      if (!blockShown) data.displayNumber = baseNumber;
     }
   }
 
@@ -373,7 +383,11 @@ export function buildRegistry(
   function processFencedDiv(node: FencedDivNode): void {
     const envType = node.envType as keyof ItemCounters;
     if (!(envType in itemCounters)) return;
-    if (!isVisible(node.label, node.name)) return clearNumber(node);
+    if (!isVisible(node.label, node.name)) {
+      clearNumber(node);
+      walk(node.children, true); // what it holds follows its own rule
+      return;
+    }
     itemCounters[envType] += 1;
     const prefix = buildSectionPrefix(sectionCounters, effectiveDepth);
     const printedName =

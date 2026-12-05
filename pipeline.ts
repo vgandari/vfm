@@ -43,7 +43,7 @@ import remarkSlideBlocks, {
 import { validateLabels } from "./slides/validate";
 import type { SourceLoc } from "./slides/types";
 import { SlideDirectiveError } from "./slides/types";
-import { buildRegistry, collectXrefLabels, NormalizedRegistry } from "./registry";
+import { buildRegistry, collectTreeXrefLabels, collectXrefLabels, NormalizedRegistry } from "./registry";
 export type { NormalizedRegistry };
 import remarkCrossRefs from "./plugins/cross-refs";
 import remarkSuppressLabels from "./plugins/suppress-labels";
@@ -198,8 +198,9 @@ function remarkRegistryPlugin(
       file.data.registry = _buildRegistry(tree, {
         numberingDepth: opts.numberingDepth,
         suppressUnreferencedLabels: opts.suppressUnreferencedLabels,
-        // Only what a cross-reference in the document points to is numbered.
-        visibleLabels: opts.numberCaptions === "referenced" ? collectXrefLabels(String(file.value)) : undefined,
+        // Only what a cross-reference in the document points to is numbered. A fenced div is a placeholder in the
+        // source text, so the references inside it are read from the tree.
+        visibleLabels: opts.numberCaptions === "referenced" ? new Set([...collectXrefLabels(String(file.value)), ...collectTreeXrefLabels(tree)]) : undefined,
       }, String(file.value));
       // Slide directives are opt-in: only documents that use them get checked.
       const slides = file.data.slideBlocks as SlideBlocksData | undefined;
