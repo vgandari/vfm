@@ -519,8 +519,7 @@
 
 /* ─── Math (KaTeX) ───────────────────────────────────────────────────────── */
 .markdownBody :global(.equation-wrapper) {
-  margin: 16px calc(2 * var(--float-margin));
-  /* double float-margin on right */
+  margin: 16px var(--float-margin);
 }
 
 /* Each row is a 3-column grid: [spacer | equation | number] */
@@ -991,12 +990,10 @@
 
 
 /* ─── Floats are centered ─────────────────────────────────────────────────────
-   Figures, listings and algorithms are boxes that shrink to their content (up
-   to the line width) and sit in the middle; scores and diagrams are as wide as the line and center
+   Figures are boxes that shrink to their content (up
+   to the line width) and sit in the middle; listings and algorithms are as wide as the line less the inset; scores and diagrams are as wide as the line and center
    what they draw. Placed last so these margins win over the per-element ones above. */
-.markdownBody :global(.labeled-figure),
-.markdownBody :global(.code-listing),
-.markdownBody :global(.algorithm-block) {
+.markdownBody :global(.labeled-figure) {
   width: fit-content;
   min-width: 0;
   max-width: calc(100% - 2 * var(--float-margin));
