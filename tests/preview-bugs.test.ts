@@ -287,3 +287,17 @@ test("a figure or a listing is shorter than the window, and is scrolled to with 
   assert.doesNotMatch(css("slides/slides.css") + sheet, /scroll-behavior/, "no script and no smooth-scroll rule decides where the page lands");
   assert.match(css("slides/slides.css"), /\.vfm-slide\.vfm-slide \.labeled-figure img[\s\S]*max-height: none/, "a slide fits its figure to the region, not the window");
 });
+
+// Verifies the 2col heading alignment bug: a heading opening each column starts at the same height (no browser available; stylesheet text)
+test("the first block of a region has no top margin, so headings that open the two 2col columns line up", () => {
+  assert.match(css("slides/slides.css"), /\.vfm-region > :first-child,\s*\.vfm-layout-2col \.vfm-body > :first-child \{[^}]*margin-top: 0/s);
+});
+
+// Verifies the slide heading size bug: headings in slide content are smaller than the 46px slide title, which is unchanged
+test("headings in a slide's content are smaller than the slide title, and the title size is unchanged", () => {
+  const sheet = css("slides/slides.css");
+  assert.match(sheet, /\.vfm-slide-title \{[^}]*font-size: 46px/s);
+  const em = (h: string) => Number(new RegExp(`\\.vfm-region ${h} \\{ font-size: ([\\d.]+)em`).exec(sheet)?.[1]);
+  const [h1, h2, h3] = [em("h1"), em("h2"), em("h3")];
+  assert.ok(h1 * 30 < 46 && h1 > h2 && h2 > h3 && h3 >= 1, `h1 ${h1}em, h2 ${h2}em, h3 ${h3}em against a 30px body and 46px title`);
+});

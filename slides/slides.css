@@ -146,6 +146,12 @@
    document leaves unset are made here. A host that does not wrap slides in `.markdownBody` gets the browser's defaults for the
    rest; see "Hosting slides" in README.md. Making slide rules win over the document's is deferred (REQ-246). */
 .vfm-slide h3 { color: var(--_muted); }
+/* Headings in a slide's content stay smaller than the 46px slide title, and keep their order (h1 > h2 > h3). The document's scale
+   (2em, 1.5em, 1.25em of 30px) put h1 and h2 above the title. Doubled class: the slide sits inside .markdownBody, whose heading
+   rules come later in the bundle and would win a tie. The title, cover and divider slides are not in a region and are unchanged. */
+.vfm-slide.vfm-slide .vfm-region h1 { font-size: 1.3em; }
+.vfm-slide.vfm-slide .vfm-region h2 { font-size: 1.2em; }
+.vfm-slide.vfm-slide .vfm-region h3 { font-size: 1.1em; }
 .vfm-slide ul, .vfm-slide ol { margin: 0 0 0.5em; }
 .vfm-slide li { margin-top: 0.2em; }
 .vfm-slide img { max-width: 100%; height: auto; }
@@ -235,6 +241,13 @@
 /* Last block in a region carries no trailing margin, so it is not counted as overflow. */
 .vfm-region > :last-child {
   margin-bottom: 0;
+}
+/* The first block in a region carries no leading margin. A browser drops a block's top margin where a column break falls
+   (the top of the second `2col` column) but keeps it at the top of the first column, so a heading that opens each column
+   sat lower in the first. With none in either place the columns start at the same height. */
+.vfm-region > :first-child,
+.vfm-layout-2col .vfm-body > :first-child {
+  margin-top: 0;
 }
 /* KaTeX draws sub- and superscripts, fraction bars and tall delimiters outside the line box it reports, and the region clips
    whatever lies past its edge. A region with math keeps a little room below its last line. The room is padding, so the fit
